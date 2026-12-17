@@ -154,8 +154,10 @@ test("runtime dependency license inventory matches the complete npm lock graph",
   for (const expected of [
     "WTFPL",
     "@agentclientprotocol/sdk 1.7.0",
-    "@modelcontextprotocol/server 2.3.1",
-    "@modelcontextprotocol/core 2.3.1",
+    "@modelcontextprotocol/server 2.5.0",
+    "@modelcontextprotocol/core 2.5.0",
+    "@modelcontextprotocol/node 2.1.2",
+    "hono 4.13.27",
     "zod 4.6.5",
   ]) {
     if (!notices.includes(expected)) {

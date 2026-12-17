@@ -29,7 +29,8 @@
   },
   "dependencies": {
     "@agentclientprotocol/sdk": "1.7.0",
-    "@modelcontextprotocol/server": "2.3.1",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.5.0",
     "zod": "4.6.5"
   },
   "devDependencies": {

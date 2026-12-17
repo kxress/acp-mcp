@@ -23,6 +23,8 @@ const files = [
   "licenses/Apache-2.0.txt",
   "licenses/MCP-SDK-MIT.txt",
   "licenses/Zod-MIT.txt",
+  "licenses/Hono-MIT.txt",
+  "licenses/Hono-Node-Server-MIT.txt",
 ];
 
 async function create(): Promise<void> {
