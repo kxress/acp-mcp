@@ -1,3 +1,4 @@
+import { type HttpServeOptions, startHttpServer } from "./http.ts";
 import { startMcpServer } from "./server.ts";
 import { VERSION } from "./version.ts";
 import {
@@ -8,21 +9,26 @@ import {
 
 export const HELP_TEXT = `Usage:
   acp-mcp [--config <path>]
+  acp-mcp --http <port> [--host <address>] [--allowed-host <hostname>]... [--config <path>]
   acp-mcp doctor [--config <path>] [--json]
   acp-mcp --help
   acp-mcp --version
 
 Commands:
-  doctor           Check local configuration and agent executables (offline)
+  doctor                     Check local configuration and agent executables (offline)
 
 Options:
-  --config <path>  Use an explicit acp-mcp config file (server or doctor)
-  --json           Write doctor output as JSON
-  --help           Show this help
-  --version        Show the product version`;
+  --config <path>            Use an explicit acp-mcp config file (server or doctor)
+  --http <port>              Serve MCP over Streamable HTTP at /mcp instead of stdio (0 picks a free port)
+  --host <address>           Address the HTTP server binds (default 127.0.0.1)
+  --allowed-host <hostname>  Accept this Host header; repeatable, required when --host is not loopback
+  --json                     Write doctor output as JSON
+  --help                     Show this help
+  --version                  Show the product version`;
 
 export type CliCommand =
   | { kind: "serve"; configPath?: string }
+  | ({ kind: "serve-http" } & HttpServeOptions)
   | { kind: "doctor"; configPath?: string; json: boolean }
   | { kind: "help"; doctor?: boolean }
   | { kind: "version" };
@@ -59,6 +65,47 @@ function parseDoctorArgs(args: string[]): CliCommand {
   return { kind: "doctor", configPath, json };
 }
 
+const HTTP_OPTIONS = new Set(["--http", "--host", "--allowed-host"]);
+
+function parseHttpArgs(args: string[]): CliCommand {
+  let configPath: string | undefined;
+  let port: number | undefined;
+  let host: string | undefined;
+  const allowedHosts: string[] = [];
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg !== "--config" && !HTTP_OPTIONS.has(arg)) {
+      throw new Error(
+        arg.startsWith("-")
+          ? `Unknown option: ${arg}`
+          : `Unknown command: ${arg}`,
+      );
+    }
+    const value = args[++i];
+    if (!value || value.startsWith("--")) {
+      throw new Error(`${arg} requires a value`);
+    }
+    if (arg === "--allowed-host") {
+      allowedHosts.push(value);
+    } else if (arg === "--config" && configPath === undefined) {
+      configPath = value;
+    } else if (arg === "--host" && host === undefined) {
+      host = value;
+    } else if (arg === "--http" && port === undefined) {
+      if (!/^\d+$/.test(value) || Number(value) > 65535) {
+        throw new Error("--http requires a port from 0 to 65535");
+      }
+      port = Number(value);
+    } else {
+      throw new Error(`${arg} was given more than once`);
+    }
+  }
+  if (port === undefined) {
+    throw new Error("--host and --allowed-host require --http <port>");
+  }
+  return { kind: "serve-http", configPath, port, host, allowedHosts };
+}
+
 export function parseCliArgs(args: string[]): CliCommand {
   if (args.length === 0) return { kind: "serve" };
   if (args.length === 1 && args[0] === "--help") return { kind: "help" };
@@ -66,6 +113,7 @@ export function parseCliArgs(args: string[]): CliCommand {
     return { kind: "version" };
   }
   if (args[0] === "doctor") return parseDoctorArgs(args.slice(1));
+  if (args.some((arg) => HTTP_OPTIONS.has(arg))) return parseHttpArgs(args);
   if (args[0] === "--config") {
     if (args.length !== 2 || !args[1]) {
       throw new Error("--config requires exactly one non-empty path");
@@ -80,6 +128,7 @@ export function parseCliArgs(args: string[]): CliCommand {
 
 export interface CliRuntime {
   startServer: (configPath?: string) => Promise<void>;
+  startHttpServer: (options: HttpServeOptions) => Promise<void>;
   runDoctor: (options: { configPath?: string }) => Promise<DoctorReport>;
   writeStdout: (text: string) => void;
   writeStderr: (text: string) => void;
@@ -87,6 +136,7 @@ export interface CliRuntime {
 
 const runtimeDefaults: CliRuntime = {
   startServer: startMcpServer,
+  startHttpServer,
   runDoctor: diagnose,
   writeStdout: (text) => console.log(text),
   writeStderr: (text) => console.error(text),
@@ -96,10 +146,8 @@ export async function runCli(
   args: string[],
   runtime: Partial<CliRuntime> = {},
 ): Promise<number> {
-  const { startServer, runDoctor, writeStdout, writeStderr } = {
-    ...runtimeDefaults,
-    ...runtime,
-  };
+  const { startServer, startHttpServer, runDoctor, writeStdout, writeStderr } =
+    { ...runtimeDefaults, ...runtime };
   let command: CliCommand;
   try {
     command = parseCliArgs(args);
@@ -141,7 +189,12 @@ export async function runCli(
   }
 
   try {
-    await startServer(command.configPath);
+    if (command.kind === "serve-http") {
+      const { kind: _kind, ...options } = command;
+      await startHttpServer(options);
+    } else {
+      await startServer(command.configPath);
+    }
     return 0;
   } catch (error) {
     writeStderr(

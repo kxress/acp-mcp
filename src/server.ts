@@ -4,7 +4,7 @@ import { resolveConfiguration } from "./config/discovery.ts";
 import { createMcpServer } from "./mcp/server.ts";
 import { SessionManager } from "./sessions/manager.ts";
 
-export async function startMcpServer(configPath?: string): Promise<void> {
+export async function prepareMcpServer(configPath?: string) {
   const startup = await resolveConfiguration({
     explicitConfigPath: configPath,
     cwd: process.cwd(),
@@ -12,18 +12,25 @@ export async function startMcpServer(configPath?: string): Promise<void> {
   });
   const agents = startup.agents;
   const manager = new SessionManager(agents);
-  const server = createMcpServer(agents, manager, {
-    resolveConfiguration: (cwd) =>
-      resolveConfiguration({
-        explicitConfigPath: configPath,
-        cwd: cwd ?? process.cwd(),
-      }),
-  });
+  const createServer = () =>
+    createMcpServer(agents, manager, {
+      resolveConfiguration: (cwd) =>
+        resolveConfiguration({
+          explicitConfigPath: configPath,
+          cwd: cwd ?? process.cwd(),
+        }),
+    });
   let closing: Promise<void> | undefined;
   const closeSessions = () => {
     if (!closing) closing = manager.closeAll();
     return closing;
   };
+  return { createServer, closeSessions };
+}
+
+export async function startMcpServer(configPath?: string): Promise<void> {
+  const { createServer, closeSessions } = await prepareMcpServer(configPath);
+  const server = createServer();
   try {
     const closeAndExit = () => {
       void closeSessions().finally(() => process.exit(0));
