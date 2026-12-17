@@ -21,7 +21,7 @@ separate licenses of third-party code included in the binaries.
   The package LICENSE identifies the MCP TypeScript SDK project as transitioning to Apache-2.0 and retains an MIT notice for contributions not relicensed. No separate NOTICE file is present in the published package.
   License text: licenses/Apache-2.0.txt and licenses/MCP-SDK-MIT.txt
 
-zod 4.6.5
+zod 4.6.7
   License: MIT
   Source: https://github.com/colinhacks/zod
   Copyright (c) 2025 Colin McDonnell. The published npm package contains no NOTICE file.
