@@ -11,7 +11,7 @@
     },
     {
       "name": "@modelcontextprotocol/server",
-      "version": "2.3.1",
+      "version": "2.5.0",
       "license": "Apache-2.0",
       "source": "https://github.com/modelcontextprotocol/typescript-sdk",
       "licenseFiles": ["licenses/Apache-2.0.txt", "licenses/MCP-SDK-MIT.txt"],
@@ -19,11 +19,43 @@
     },
     {
       "name": "@modelcontextprotocol/core",
-      "version": "2.3.1",
+      "version": "2.5.0",
       "license": "Apache-2.0",
       "source": "https://github.com/modelcontextprotocol/typescript-sdk",
       "licenseFiles": ["licenses/Apache-2.0.txt", "licenses/MCP-SDK-MIT.txt"],
       "attribution": "The package LICENSE identifies the MCP TypeScript SDK project as transitioning to Apache-2.0 and retains an MIT notice for contributions not relicensed. No separate NOTICE file is present in the published package."
+    },
+    {
+      "name": "@modelcontextprotocol/node",
+      "version": "2.1.2",
+      "license": "Apache-2.0",
+      "source": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "licenseFiles": ["licenses/Apache-2.0.txt", "licenses/MCP-SDK-MIT.txt"],
+      "attribution": "The package LICENSE identifies the MCP TypeScript SDK project as transitioning to Apache-2.0 and retains an MIT notice for contributions not relicensed. No separate NOTICE file is present in the published package."
+    },
+    {
+      "name": "@opentelemetry/api",
+      "version": "1.9.1",
+      "license": "Apache-2.0",
+      "source": "https://github.com/open-telemetry/opentelemetry-js",
+      "licenseFiles": ["licenses/Apache-2.0.txt"],
+      "attribution": "Copyright The OpenTelemetry Authors. The published npm package contains no NOTICE file."
+    },
+    {
+      "name": "hono",
+      "version": "4.13.27",
+      "license": "MIT",
+      "source": "https://github.com/honojs/hono",
+      "licenseFiles": ["licenses/Hono-MIT.txt"],
+      "attribution": "Copyright (c) 2021 - present, Yusuke Wada and Hono contributors. The published npm package contains no NOTICE file."
+    },
+    {
+      "name": "@hono/node-server",
+      "version": "2.1.13",
+      "license": "MIT",
+      "source": "https://github.com/honojs/node-server",
+      "licenseFiles": ["licenses/Hono-Node-Server-MIT.txt"],
+      "attribution": "Copyright (c) 2022 - present, Yusuke Wada and Hono contributors. The published npm package contains no NOTICE file."
     },
     {
       "name": "zod",

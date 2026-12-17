@@ -9,17 +9,41 @@ separate licenses of third-party code included in the binaries.
   Copyright 2025 Zed Industries, Inc. and contributors. The published npm package contains no NOTICE file.
   License text: licenses/Apache-2.0.txt
 
-@modelcontextprotocol/server 2.3.1
+@modelcontextprotocol/server 2.5.0
   License: Apache-2.0
   Source: https://github.com/modelcontextprotocol/typescript-sdk
   The package LICENSE identifies the MCP TypeScript SDK project as transitioning to Apache-2.0 and retains an MIT notice for contributions not relicensed. No separate NOTICE file is present in the published package.
   License text: licenses/Apache-2.0.txt and licenses/MCP-SDK-MIT.txt
 
-@modelcontextprotocol/core 2.3.1
+@modelcontextprotocol/core 2.5.0
   License: Apache-2.0
   Source: https://github.com/modelcontextprotocol/typescript-sdk
   The package LICENSE identifies the MCP TypeScript SDK project as transitioning to Apache-2.0 and retains an MIT notice for contributions not relicensed. No separate NOTICE file is present in the published package.
   License text: licenses/Apache-2.0.txt and licenses/MCP-SDK-MIT.txt
+
+@modelcontextprotocol/node 2.1.2
+  License: Apache-2.0
+  Source: https://github.com/modelcontextprotocol/typescript-sdk
+  The package LICENSE identifies the MCP TypeScript SDK project as transitioning to Apache-2.0 and retains an MIT notice for contributions not relicensed. No separate NOTICE file is present in the published package.
+  License text: licenses/Apache-2.0.txt and licenses/MCP-SDK-MIT.txt
+
+@opentelemetry/api 1.9.1
+  License: Apache-2.0
+  Source: https://github.com/open-telemetry/opentelemetry-js
+  Copyright The OpenTelemetry Authors. The published npm package contains no NOTICE file.
+  License text: licenses/Apache-2.0.txt
+
+hono 4.13.27
+  License: MIT
+  Source: https://github.com/honojs/hono
+  Copyright (c) 2021 - present, Yusuke Wada and Hono contributors. The published npm package contains no NOTICE file.
+  License text: licenses/Hono-MIT.txt
+
+@hono/node-server 2.1.13
+  License: MIT
+  Source: https://github.com/honojs/node-server
+  Copyright (c) 2022 - present, Yusuke Wada and Hono contributors. The published npm package contains no NOTICE file.
+  License text: licenses/Hono-Node-Server-MIT.txt
 
 zod 4.6.5
   License: MIT

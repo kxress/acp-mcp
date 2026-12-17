@@ -98,6 +98,8 @@ if (targetArg === "node") {
       "licenses/Apache-2.0.txt",
       "licenses/MCP-SDK-MIT.txt",
       "licenses/Zod-MIT.txt",
+      "licenses/Hono-MIT.txt",
+      "licenses/Hono-Node-Server-MIT.txt",
     ]) {
       if (!(await nodeFs.stat(join(extractedNode, file))).isFile())
         throw new Error(`Node release omitted ${file}`);

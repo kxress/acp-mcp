@@ -145,6 +145,8 @@ test("GitHub assets are self-contained licensed archives for all targets", async
         "licenses/Apache-2.0.txt",
         "licenses/MCP-SDK-MIT.txt",
         "licenses/Zod-MIT.txt",
+        "licenses/Hono-MIT.txt",
+        "licenses/Hono-Node-Server-MIT.txt",
         "manifest.json",
       ]) {
         try {
