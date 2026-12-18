@@ -27,7 +27,7 @@
     },
     {
       "name": "zod",
-      "version": "4.6.5",
+      "version": "4.6.7",
       "license": "MIT",
       "source": "https://github.com/colinhacks/zod",
       "licenseFiles": ["licenses/Zod-MIT.txt"],
